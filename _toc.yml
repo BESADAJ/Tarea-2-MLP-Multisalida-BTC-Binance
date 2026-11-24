@@ -1,0 +1,26 @@
+# Tabla de contenido del Jupyter Book de la Tarea 2.
+format: jb-book
+root: index
+parts:
+  - caption: Datos
+    chapters:
+      - file: notebooks/1_eda
+        title: 1. Análisis exploratorio
+  - caption: Modelado
+    chapters:
+      - file: notebooks/2_architecture_search
+        title: 2. Búsqueda de arquitectura
+      - file: notebooks/3_model_training
+        title: 3. Validación y entrenamiento
+      - file: notebooks/4_residual_analysis
+        title: 4. Diagnóstico de residuos
+  - caption: Despliegue y cierre
+    chapters:
+      - file: despliegue
+        title: 5. API, Docker y CI
+      - file: conclusiones
+        title: 6. Conclusiones
+  - caption: Anexos
+    chapters:
+      - file: reproducibilidad
+        title: Reproducibilidad

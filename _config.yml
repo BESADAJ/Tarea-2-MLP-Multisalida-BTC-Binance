@@ -1,0 +1,22 @@
+# Configuración del Jupyter Book de la Tarea 2.
+# Construir desde la raíz del repo:  jupyter-book build .
+title: "MLP multisalida para pronosticar BTC/USDT (Tarea 2)"
+author: Jaime Andrés Besada e Ivan Berrio
+copyright: "2026"
+only_build_toc_files: true
+
+# Los notebooks ya están ejecutados: el libro usa las salidas guardadas y no reentrena nada.
+execute:
+  execute_notebooks: "off"
+
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
+
+sphinx:
+  config:
+    language: es
+    html_show_copyright: false
+
+exclude_patterns: [".pytest_cache/*", "_build", "README.md", "**/.ipynb_checkpoints"]

@@ -1,0 +1,37 @@
+name: CI Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest flake8
+      - name: Run Linter
+        run: flake8 app/ tests/ src/ --max-line-length=120 --ignore=E501,W503
+      - name: Run Tests
+        run: pytest tests/ -v
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t btc-mlp-api .
+      - name: Smoke test
+        run: |
+          docker run -d -p 8000:8000 --name api btc-mlp-api
+          for i in $(seq 1 30); do curl -sf http://localhost:8000/health && break; sleep 2; done
+          LAGS=$(python -c "import json; c=json.load(open('app/model_config.json')); print(json.dumps([65000.0]*c['14']['lag']))")
+          curl -sf -X POST http://localhost:8000/predict -H "Content-Type: application/json" \
+               -d "{\"lags\": $LAGS, \"horizon\": 14}"

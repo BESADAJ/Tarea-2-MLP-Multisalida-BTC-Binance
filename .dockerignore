@@ -1,0 +1,10 @@
+.git
+.github
+_build
+notebooks
+results
+tests
+src
+*.md
+**/__pycache__
+.pytest_cache

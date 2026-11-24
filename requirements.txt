@@ -1,0 +1,18 @@
+# Dependencias de ejecución (API, pipeline de modelado y pruebas). Python 3.11.
+# Las versiones están fijadas a las del entorno en el que se entrenaron los modelos:
+# los scalers se guardan con joblib y deben cargarse con la misma versión de scikit-learn.
+fastapi==0.163.2
+uvicorn==0.54.0
+pydantic==2.14.3
+httpx==0.28.1
+numpy==1.26.4
+pandas==3.0.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+tensorflow==2.19.1
+timeseries-cv==0.1.5
+statsmodels==0.15.0
+arch==9.0.0
+matplotlib==3.11.2
+requests==2.34.2

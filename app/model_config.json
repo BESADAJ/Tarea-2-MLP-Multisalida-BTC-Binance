@@ -1,0 +1,62 @@
+{
+  "7": {
+    "lag": 14,
+    "arquitectura": [
+      256,
+      32,
+      256
+    ],
+    "dropout_mask": [
+      true,
+      true,
+      true
+    ],
+    "rmse_val_medio": 2373.9519560080616,
+    "estrategia": "forwardChaining"
+  },
+  "14": {
+    "lag": 14,
+    "arquitectura": [
+      256,
+      64,
+      64
+    ],
+    "dropout_mask": [
+      true,
+      true,
+      false
+    ],
+    "rmse_val_medio": 3224.669257632429,
+    "estrategia": "forwardChaining"
+  },
+  "21": {
+    "lag": 7,
+    "arquitectura": [
+      32,
+      32,
+      128
+    ],
+    "dropout_mask": [
+      false,
+      true,
+      true
+    ],
+    "rmse_val_medio": 3912.2981670372346,
+    "estrategia": "forwardChaining"
+  },
+  "28": {
+    "lag": 7,
+    "arquitectura": [
+      256,
+      32,
+      128
+    ],
+    "dropout_mask": [
+      false,
+      true,
+      true
+    ],
+    "rmse_val_medio": 4524.788715082019,
+    "estrategia": "forwardChaining"
+  }
+}

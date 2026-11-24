@@ -1,0 +1,11 @@
+{
+  "fuente": "https://api.binance.com/api/v3/klines",
+  "simbolo": "BTCUSDT",
+  "intervalo": "1d",
+  "inicio": "2017-08-17",
+  "fin": "2026-11-16",
+  "filas": 3379,
+  "dias_faltantes": [],
+  "sha256_csv": "5d093ad936efb4ebed5fa48d84c9d9877448fc79cebdd10c39347c50f91695fb",
+  "descargado_utc": "2026-11-18T02:21:03Z"
+}
