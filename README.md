@@ -13,7 +13,9 @@ El proyecto incluye:
 - test BDS de residuos;
 - API FastAPI, Docker, pruebas y CI.
 
-El informe completo es un Jupyter Book: [`index.md`](index.md) y los notebooks de `notebooks/`.
+El informe completo es un Jupyter Book: [`index.md`](index.md) y los notebooks de `notebooks/`. El libro
+compilado se abre con `_build/html/index.html` y también está publicado en
+https://besadaj.github.io/Tarea-2-MLP-Multisalida-BTC-Binance/.
 
 ## Resultado
 
