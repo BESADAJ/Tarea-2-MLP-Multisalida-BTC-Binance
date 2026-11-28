@@ -13,7 +13,7 @@ La conclusión es consistente en las 16 configuraciones, las tres estrategias y 
 
 ## Hallazgos por etapa
 
-1. **Representación.** Estandarizar directamente los precios, como sugiere el borrador del enunciado, dio
+1. **Representación.** Estandarizar directamente los precios, como hace el código de referencia del enunciado, dio
    un modelo entre 2 y 4 veces peor que el ingenuo, porque la validación cae en niveles de precio que el
    train no vio. Expresar cada ventana como $\log(P_{t-i}/P_t)$ eliminó ese problema. Fue la decisión
    de diseño con más impacto del proyecto.

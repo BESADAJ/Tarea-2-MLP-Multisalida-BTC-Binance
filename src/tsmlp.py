@@ -20,7 +20,7 @@ FIGS = RAIZ / "notebooks" / "figs"
 APP = RAIZ / "app"
 # Salidas pesadas o intermedias (registros de la búsqueda, predicciones por fold):
 # van a D: porque el disco C: está casi lleno. Se puede cambiar con TSMLP_RUNS.
-RUNS = Path(os.environ.get("TSMLP_RUNS", r"D:\tarea2_runs"))
+RUNS = Path(os.environ.get("TSMLP_RUNS", RAIZ / "runs"))
 
 LAGS = [7, 14, 21, 28]
 HORIZONS = [7, 14, 21, 28]

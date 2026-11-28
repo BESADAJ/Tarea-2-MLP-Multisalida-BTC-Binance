@@ -41,11 +41,10 @@ pip install -r requirements-dev.txt
 
 Los registros intermedios (cada candidato de la búsqueda con sus curvas, las predicciones por fold y los
 modelos finales de las 16 configuraciones) se escriben fuera del repositorio, en la carpeta que indique
-la variable de entorno `TSMLP_RUNS` (por defecto `D:\tarea2_runs`). La búsqueda es reanudable: cada
+la variable de entorno `TSMLP_RUNS` (por defecto, la carpeta `runs/` del proyecto, que no se versiona). La búsqueda es reanudable: cada
 candidato se agrega a `TSMLP_RUNS/search/lag{L}_h{H}.jsonl` al terminar, y al relanzar el script se
-saltan los que ya están. En la corrida de este informe, 3 de los 8 procesos terminaron con un fallo
-nativo de TensorFlow (*segmentation fault*) tras varias horas; se relanzaron con
-`--configs 21x14 21x28 28x7` y completaron sus configuraciones sin repetir candidatos.
+saltan los que ya están. Si un proceso se interrumpe, basta relanzarlo, o lanzar solo sus
+configuraciones con `--configs` (por ejemplo, `--configs 21x14 28x7`), y continúa sin repetir candidatos.
 
 ## Semillas y determinismo
 
@@ -65,7 +64,7 @@ los resultados.
   No participa en la validación cruzada, la búsqueda ni el ajuste de scalers.
 - **Uso de `tsxv`**: las funciones se llaman con argumentos posicionales
   `(serie, n_steps_input, n_steps_forecast, n_steps_jump)`, que es la firma real de `tsxv` 0.1.5 (el
-  borrador del enunciado usa nombres de argumento que la librería no acepta). Se ejecutan sobre la serie
+  código de referencia del enunciado usa nombres de argumento que la librería no acepta). Se ejecutan sobre la serie
   de índices para recuperar el inicio de cada ventana. Forward Chaining y K-Fold devuelven un fold por
   ventana; se agrupan en 5 folds efectivos como se explica en el capítulo 3.
 - **Test BDS**: `statsmodels.tsa.stattools.bds` (dimensión 2), porque `arch` 9.0 no incluye `bds`.
