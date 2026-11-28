@@ -475,11 +475,10 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 </div>
 <p>Los registros intermedios (cada candidato de la búsqueda con sus curvas, las predicciones por fold y los
 modelos finales de las 16 configuraciones) se escriben fuera del repositorio, en la carpeta que indique
-la variable de entorno <code class="docutils literal notranslate"><span class="pre">TSMLP_RUNS</span></code> (por defecto <code class="docutils literal notranslate"><span class="pre">D:\tarea2_runs</span></code>). La búsqueda es reanudable: cada
+la variable de entorno <code class="docutils literal notranslate"><span class="pre">TSMLP_RUNS</span></code> (por defecto, la carpeta <code class="docutils literal notranslate"><span class="pre">runs/</span></code> del proyecto, que no se versiona). La búsqueda es reanudable: cada
 candidato se agrega a <code class="docutils literal notranslate"><span class="pre">TSMLP_RUNS/search/lag{L}_h{H}.jsonl</span></code> al terminar, y al relanzar el script se
-saltan los que ya están. En la corrida de este informe, 3 de los 8 procesos terminaron con un fallo
-nativo de TensorFlow (<em>segmentation fault</em>) tras varias horas; se relanzaron con
-<code class="docutils literal notranslate"><span class="pre">--configs</span> <span class="pre">21x14</span> <span class="pre">21x28</span> <span class="pre">28x7</span></code> y completaron sus configuraciones sin repetir candidatos.</p>
+saltan los que ya están. Si un proceso se interrumpe, basta relanzarlo, o lanzar solo sus
+configuraciones con <code class="docutils literal notranslate"><span class="pre">--configs</span></code> (por ejemplo, <code class="docutils literal notranslate"><span class="pre">--configs</span> <span class="pre">21x14</span> <span class="pre">28x7</span></code>), y continúa sin repetir candidatos.</p>
 </section>
 <section id="semillas-y-determinismo">
 <h2>Semillas y determinismo<a class="headerlink" href="#semillas-y-determinismo" title="Link to this heading">#</a></h2>
@@ -499,7 +498,7 @@ los resultados.</p>
 No participa en la validación cruzada, la búsqueda ni el ajuste de scalers.</p></li>
 <li><p><strong>Uso de <code class="docutils literal notranslate"><span class="pre">tsxv</span></code></strong>: las funciones se llaman con argumentos posicionales
 <code class="docutils literal notranslate"><span class="pre">(serie,</span> <span class="pre">n_steps_input,</span> <span class="pre">n_steps_forecast,</span> <span class="pre">n_steps_jump)</span></code>, que es la firma real de <code class="docutils literal notranslate"><span class="pre">tsxv</span></code> 0.1.5 (el
-borrador del enunciado usa nombres de argumento que la librería no acepta). Se ejecutan sobre la serie
+código de referencia del enunciado usa nombres de argumento que la librería no acepta). Se ejecutan sobre la serie
 de índices para recuperar el inicio de cada ventana. Forward Chaining y K-Fold devuelven un fold por
 ventana; se agrupan en 5 folds efectivos como se explica en el capítulo 3.</p></li>
 <li><p><strong>Test BDS</strong>: <code class="docutils literal notranslate"><span class="pre">statsmodels.tsa.stattools.bds</span></code> (dimensión 2), porque <code class="docutils literal notranslate"><span class="pre">arch</span></code> 9.0 no incluye <code class="docutils literal notranslate"><span class="pre">bds</span></code>.</p></li>

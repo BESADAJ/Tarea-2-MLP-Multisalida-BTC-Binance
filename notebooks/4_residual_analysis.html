@@ -401,7 +401,7 @@
 final, también los del hold-out. Sobre los residuos del <strong>primer paso del horizonte</strong> (<span class="math notranslate nohighlight">\(h = 1\)</span>) se aplica
 el <strong>test BDS</strong> (Brock, Dechert y Scheinkman), cuya hipótesis nula es que la serie es independiente e
 idénticamente distribuida (iid). Se usa la implementación de <code class="docutils literal notranslate"><span class="pre">statsmodels.tsa.stattools.bds</span></code> con
-dimensión de inmersión 2 y la distancia por defecto (1,5 desviaciones estándar). El borrador del enunciado
+dimensión de inmersión 2 y la distancia por defecto (1,5 desviaciones estándar). El código de referencia del enunciado
 importa <code class="docutils literal notranslate"><span class="pre">bds</span></code> desde <code class="docutils literal notranslate"><span class="pre">arch.bootstrap</span></code>, pero <code class="docutils literal notranslate"><span class="pre">arch</span></code> 9.0 no trae esa función; la de <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> es la
 implementación estándar del mismo test.</p>
 <p><strong>Lectura del p-valor:</strong> p &gt; 0,05 → no se rechaza que los residuos sean iid (señal de que el modelo
